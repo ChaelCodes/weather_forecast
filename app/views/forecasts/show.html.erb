@@ -1,0 +1,28 @@
+<section class="section">
+  <h1 class="title">Forecast for <%= params[:postal_code] %></h1>
+  <h2 class="subtitle"><%= @weather.name %> - last queried <%= l(@weather.dt, format: :short) %></h2>
+</section>
+<section class="section">
+  <h3 class="title is-3">Imperial</h3>
+  <div class="level">
+    <%= level_item(title: "Current", value: "#{@weather.main.temp_f.floor}°F") %>
+    <%= level_item(title: "Feels Like", value: "#{@weather.main.feels_like_f.floor}°F") %>
+    <%= level_item(title: "High", value: "#{@weather.main.temp_max_f.floor}°F") %>
+    <%= level_item(title: "Low", value: "#{@weather.main.temp_min_f.floor}°F") %>
+    <%= level_item(title: "Humidity", value: "#{@weather.main.humidity}") %>
+    <%= level_item(title: "Pressure", value: "#{@weather.main.pressure}") %>
+    <%= level_item(title: "Wind Speed", value: "#{@weather.wind.speed_mph}mph") %>
+  </div>
+</section>
+<section class="section">
+  <h3 class="title is-3">Metric</h3>
+  <div class="level">
+    <%= level_item(title: "Current", value: "#{@weather.main.temp_c.floor}°C") %>
+    <%= level_item(title: "Feels Like", value: "#{@weather.main.feels_like_c.floor}°C") %>
+    <%= level_item(title: "High", value: "#{@weather.main.temp_max_c.floor}°C") %>
+    <%= level_item(title: "Low", value: "#{@weather.main.temp_min_c.floor}°C") %>
+    <%= level_item(title: "Humidity", value: "#{@weather.main.humidity}") %>
+    <%= level_item(title: "Pressure", value: "#{@weather.main.pressure}") %>
+    <%= level_item(title: "Wind Speed", value: "#{@weather.wind.speed}m/s") %>
+  </div>
+</section>
